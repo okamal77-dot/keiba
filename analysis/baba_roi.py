@@ -16,7 +16,7 @@ BABA = ["良", "稍重", "重", "不良"]
 
 def main():
     d = pd.read_csv(ROOT / "out" / "contrib_races.csv", encoding="utf-8-sig")
-    rf = [DATA / "race2026.csv"] + [DATA / f"2026{m:02d}_racelist.csv" for m in (9, 10, 11)] + sorted((DATA / "entries").glob("*_racelist.csv"))
+    rf = [DATA / "race2026.csv"] + [DATA / f"2026{m:02d}_racelist.csv" for m in (9, 10, 11, 12)] + sorted((DATA / "entries").glob("*_racelist.csv"))
     rl = pd.concat([pd.read_csv(f, encoding="utf-8-sig", low_memory=False, usecols=KEY + ["馬場", "天候"]) for f in rf if f.exists()])
     d = d.merge(rl.drop_duplicates(KEY, keep="last"), on=KEY, how="left")
     d["馬場"] = d["馬場"].astype(str).str.strip()

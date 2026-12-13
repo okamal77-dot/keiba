@@ -23,7 +23,7 @@ def main():
     od["o"] = pd.to_numeric(od["オッズ"], errors="coerce")
     od = od[od["o"] > 0]
     c = od.groupby(KEY).agg(頭数=("o", "size"), 五倍以下=("o", lambda x: (x <= 5).sum()), 十倍以下=("o", lambda x: (x <= 10).sum())).reset_index()
-    pf = [DATA / "pay2026.csv"] + [DATA / f"2026{m:02d}_payback.csv" for m in (9, 10, 11)]
+    pf = [DATA / "pay2026.csv"] + [DATA / f"2026{m:02d}_payback.csv" for m in (9, 10, 11, 12)]
     pay = pd.concat([pd.read_csv(f, encoding="utf-8-sig", low_memory=False) for f in pf if f.exists()]).drop_duplicates(KEY, keep="last")
     pay = pay[KEY + ["単勝組番", "３連単払戻金（円）", "３連単人気"]]
     d = d.merge(c, on=KEY, how="left").merge(pay, on=KEY, how="left")

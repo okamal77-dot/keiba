@@ -25,7 +25,7 @@ def main():
                     for f in fs]).drop_duplicates(KEY + ["番号1"], keep="last")
     od["o"] = pd.to_numeric(od["オッズ"], errors="coerce")
     od = od[(od["o"] > 0) & (od["競馬場"] != "帯広ば")]
-    pf = [DATA / "pay2026.csv"] + [DATA / f"2026{m:02d}_payback.csv" for m in (9, 10, 11)]
+    pf = [DATA / "pay2026.csv"] + [DATA / f"2026{m:02d}_payback.csv" for m in (9, 10, 11, 12)]
     pay = pd.concat([pd.read_csv(f, encoding="utf-8-sig", low_memory=False) for f in pf if f.exists()]).drop_duplicates(KEY, keep="last")
     pay = pay.dropna(subset=["３連単組番馬番1"]).set_index(KEY)
     rows = []

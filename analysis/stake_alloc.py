@@ -41,7 +41,7 @@ def load():
         x = pd.read_csv(f, encoding="utf-8-sig", low_memory=False)
         od.append(x[x["賭式"].isin(["単勝", "３連単", "馬単"])])
     od = pd.concat(od).drop_duplicates(KEY + ["賭式", "番号1", "番号2", "番号3"], keep="last")
-    MON = ["202609", "202610", "202611"]
+    MON = ["202609", "202610", "202611", "202612"]
     pf = [DATA / "pay2026.csv"] + [DATA / f"{m}_payback.csv" for m in MON] + sorted((DATA / "entries").glob("*_payback*.csv"))
     pay = pd.concat([pd.read_csv(f, encoding="utf-8-sig", low_memory=False) for f in pf if f.exists()])
     pay = pay.drop_duplicates(KEY, keep="last").set_index(KEY)
