@@ -80,14 +80,19 @@ def parse_card(t, jo, date, rno, grade):
         ms = re.match(r"(牡|牝|セン|騸)(\d+)", sx)
         tk = tokens(b)
         i = tk.index("距")
-        rec = {k: "".join(tk[j:j + 4]) for k, j in
-               [("全成績", tk.index("全") + 1), ("ダート左成績", tk.index("左") + 1),
-                ("ダート右成績", tk.index("右") + 1), ("当競馬場成績", tk.index("場") + 1),
-                ("うち当距離成績", i + 1)]}
-        best, bestg = tk[i + 5], tk[i + 6]
+        def rc(lbl):
+            if lbl not in tk:
+                return None
+            j = tk.index(lbl) + 1
+            return "".join(tk[j:j + 4])
+        rec = {"全成績": rc("全"), "ダート左成績": rc("左"), "ダート右成績": rc("右"),
+               "当競馬場成績": rc("場"), "うち当距離成績": rc("距")}
+        i = tk.index("距")
+        best = tk[i + 5] if re.match(r"^\d+:\d\d\.\d$|^－$", tk[i + 5]) else None
+        bestg = tk[i + 6] if best and len(tk) > i + 6 and re.match(r"^(良|稍|重|不)", tk[i + 6]) else None
         k = tk.index(sx)
         color, birth, wt = tk[k + 1], tk[k + 2], tk[k + 3]
-        mwt = re.search(r"(\d+\.\d)\s+(\d+-\d+-\d+-\d+)", wt)
+        mwt = re.search(r"(\d+(?:\.\d)?)\s+(\d+-\d+-\d+-\d+)", wt)
         ow = re.search(r'<td class="odds_weight" rowspan="2">(.*?)</td>', b, re.S)
         owt = text(ow.group(1)) if ow else ""
         bw = re.search(r"(\d{3})\s*\(([-+]?\d+)\)", owt)
@@ -114,7 +119,7 @@ def parse_card(t, jo, date, rno, grade):
     race = {"競馬場": jo, "競走年月日": date, "レース番号": rno, "発走時刻": start,
             "競走種類名称": grade, "レース名": title,
             "芝ダート区分": md.group(1) if md else "ダート", "回り": md.group(3) if md else None,
-            "距離": int(md.group(2)) if md else None,
+            "距離": int(md.group(2)) if md else (int(re.search(r"(\d+)m", z2h(info)).group(1)) if re.search(r"(\d+)m", z2h(info)) else None),
             "天候": tenki.group(1) if tenki else None, "馬場": baba.group(1) if baba else None,
             "頭数": len(rows), "条件": cond.group(1).strip() if cond else None,
             **{f"{n}着賞金(円)": prize[n - 1] for n in range(1, 6)}}
