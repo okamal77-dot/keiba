@@ -22,8 +22,8 @@ def rd(f):
 
 def load():
     hl = pd.concat([rd("2026_horselist_1-8月まとめ.csv")] + [rd(f"2026{m:02d}_horselist.csv") for m in range(9, 13)])
-    rl = pd.concat([rd("race2026.csv")] + [rd(f"2026{m:02d}_racelist.csv") for m in range(10, 13)])
-    pb = pd.concat([rd("pay2026.csv")] + [rd(f"2026{m:02d}_payback.csv") for m in range(10, 13)])
+    rl = pd.concat([rd("race2026.csv")] + [rd(f"2026{m:02d}_racelist.csv") for m in range(9, 13)])
+    pb = pd.concat([rd("pay2026.csv")] + [rd(f"2026{m:02d}_payback.csv") for m in range(9, 13)])
     key = ["競馬場", "競走年月日", "レース番号"]
     f = lambda d: d[(d["競走年月日"] >= START) & (d["競走年月日"] <= END)
                     & ((d["競馬場"] == COURSE) if COURSE else True)].reset_index(drop=True)
