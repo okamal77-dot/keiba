@@ -33,7 +33,7 @@ def get(url, path):
 
 def text(s):
     s = re.sub(r"<[^>]+>", " ", s)
-    return re.sub(r"\s+", " ", H.unescape(s).replace("\xa0", " ")).strip()
+    return re.sub(r"[ \t\r\n\xa0]+", " ", H.unescape(s)).strip(" ")
 
 
 def tokens(s):
