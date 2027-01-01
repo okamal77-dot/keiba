@@ -1,7 +1,7 @@
 """荒れ判定ごとに、1番人気を何着に置く（または外す）買い方が効率的かを調べる。
 
 相手は人気順で選ぶ（2〜5番人気 など）。払戻は実際の配当、的中は着順の人気で判定する。
-使い方: python3 fav_position.py [開始YYYYMMDD] [終了YYYYMMDD]
+使い方: python3 fav_position.py [開始YYYYMMDD] [終了YYYYMMDD] [競馬場]
 """
 import sys
 from itertools import permutations, combinations
@@ -13,6 +13,7 @@ import race_profile as RP
 D = "../data/"
 START = int(sys.argv[1]) if len(sys.argv) > 1 else 20260101
 END = int(sys.argv[2]) if len(sys.argv) > 2 else 20261231
+COURSE = sys.argv[3] if len(sys.argv) > 3 else None
 
 
 def rd(f):
@@ -24,7 +25,8 @@ def load():
     rl = pd.concat([rd("race2026.csv")] + [rd(f"2026{m:02d}_racelist.csv") for m in range(10, 13)])
     pb = pd.concat([rd("pay2026.csv")] + [rd(f"2026{m:02d}_payback.csv") for m in range(10, 13)])
     key = ["競馬場", "競走年月日", "レース番号"]
-    f = lambda d: d[(d["競走年月日"] >= START) & (d["競走年月日"] <= END)].reset_index(drop=True)
+    f = lambda d: d[(d["競走年月日"] >= START) & (d["競走年月日"] <= END)
+                    & ((d["競馬場"] == COURSE) if COURSE else True)].reset_index(drop=True)
     hl = f(hl.drop_duplicates(key + ["馬番"], keep="last"))
     rl = f(rl.drop_duplicates(key, keep="last"))
     pb = f(pb.drop_duplicates(key, keep="last"))
@@ -68,7 +70,7 @@ def main():
         v.append(p[2] if p else None)
     r["判定"] = v
     r = r[r["判定"].notna()]
-    print(f"期間 {START}〜{END}  レース数 {len(r)}  内訳 {r['判定'].value_counts().to_dict()}\n")
+    print(f"{COURSE or '全場'} 期間 {START}〜{END}  レース数 {len(r)}  内訳 {r['判定'].value_counts().to_dict()}\n")
 
     print("■ 1番人気の着順（割合）")
     t = r.assign(着=r["1人気着順"].clip(upper=4).map({1: "1着", 2: "2着", 3: "3着", 4: "4着以下"}))
@@ -79,7 +81,7 @@ def main():
     rows = []
     for name, (kind, pts) in S.items():
         n = len(pts)
-        for vd, g in r.groupby("判定"):
+        for vd, g in list(r.groupby("判定")) + [("全体", r)]:
             hit = ret = 0
             for _, x in g.iterrows():
                 o = x["順"]
@@ -101,7 +103,7 @@ def main():
     pd.set_option("display.width", 250)
     for col in ["回収率%", "的中率%"]:
         print(f"■ {col}")
-        print(out.pivot(index="買い方", columns="判定", values=col)[["荒", "中", "堅"]].reindex(list(S)).to_string())
+        print(out.pivot(index="買い方", columns="判定", values=col)[[c for c in ["荒", "中", "堅", "全体"] if c in set(out["判定"])]].reindex(list(S)).to_string())
         print()
 
 
