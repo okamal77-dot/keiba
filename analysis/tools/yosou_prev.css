@@ -1,0 +1,17 @@
+
+@page{size:A4;margin:11mm 10mm}
+body{font-family:'Noto Sans JP','WenQuanYi Zen Hei',sans-serif;font-size:8.6pt;color:#1d2433;margin:0}
+h1{font-size:17pt;margin:0 0 2px}.sub{color:#5b6475;margin-bottom:8px}
+h2{font-size:10.5pt;margin:10px 0 4px;border-left:4px solid #2f5fb3;padding-left:6px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #dfe3ea;padding:2.5px 4px;text-align:left;vertical-align:middle;white-space:nowrap}td.memo,td.wrap{white-space:normal;min-width:120px;font-size:7.4pt}
+th{background:#eef2f8;font-weight:700;font-size:7.8pt;white-space:nowrap}td.n{text-align:right;white-space:nowrap}
+.rule li{margin:1px 0}.note{background:#fff7e0;border:1px solid #f0d890;padding:5px 8px;border-radius:4px;margin:6px 0}
+.race{page-break-inside:avoid;margin-bottom:12px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;background:#2f5fb3;color:#fff;padding:4px 8px;border-radius:4px 4px 0 0}
+.rh b{font-size:11pt}.tag{display:inline-block;padding:0 7px;border-radius:8px;font-weight:700;font-size:8.5pt;line-height:1.5}
+.荒{background:#d8453b;color:#fff}.中{background:#e9a23b;color:#fff}.堅{background:#3c9a5f;color:#fff}
+.info{background:#f5f7fb;padding:4px 8px;font-size:8pt;line-height:1.5}
+.mk{font-weight:700;color:#2f5fb3;text-align:center}.fav td{background:#fbfcff}
+.kesi td{color:#9aa1ad}.ana td.memo{color:#b34a00;font-weight:700}.wari td.memo{color:#a02020}
+.bar{display:inline-block;height:6px;background:#2f5fb3;border-radius:2px;vertical-align:middle;margin-right:3px}
+.cm{font-size:8pt;padding:3px 8px;border-left:3px solid #e9a23b;background:#fffbf0}
