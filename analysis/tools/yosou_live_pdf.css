@@ -1,0 +1,18 @@
+@page{size:A4;margin:10mm}
+body{font-family:'Noto Sans JP','WenQuanYi Zen Hei',sans-serif;font-size:8.2pt;color:#1d2433;margin:0}
+h1{font-size:15pt;margin:0 0 2px}.sub{color:#5b6475;margin-bottom:6px}
+h2{font-size:10pt;margin:8px 0 4px;border-left:4px solid #2f5fb3;padding-left:6px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #dfe3ea;padding:2px 4px;text-align:left;vertical-align:middle;white-space:nowrap}
+td.memo,td.wrap{white-space:normal}th{background:#eef2f8;font-weight:700;font-size:7.5pt}td.n{text-align:right}
+.note{background:#fff7e0;border:1px solid #f0d890;padding:5px 8px;border-radius:4px;margin:4px 0;line-height:1.55}
+.race{page-break-inside:avoid;margin-bottom:10px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;background:#2f5fb3;color:#fff;padding:4px 8px;border-radius:4px 4px 0 0}
+.rh b{font-size:10.5pt}.tag{display:inline-block;padding:0 7px;border-radius:8px;font-weight:700;font-size:8pt;line-height:1.5}
+.荒{background:#d8453b;color:#fff}.中{background:#e9a23b;color:#fff}.堅{background:#3c9a5f;color:#fff}
+.two{display:flex;gap:6px;margin:3px 0}.today{flex:1.35;background:#eef5ff;padding:4px 7px;line-height:1.45}.prev{flex:1;background:#f4f4f4;padding:4px 7px;line-height:1.45;color:#444}
+.lab{font-weight:700;color:#2f5fb3;margin-bottom:2px}.prev .lab{color:#666}.cur{margin-top:3px;padding:3px 6px;background:#fffbf0;border-left:3px solid #e9a23b}
+.mk{font-weight:700;color:#2f5fb3;text-align:center}.pv{color:#888}.hi{color:#0a7a3a}
+.kesi td{color:#9aa1ad}.ana td.memo{color:#b34a00;font-weight:700}.wari td.memo{color:#a02020}
+.bar{display:inline-block;height:6px;background:#2f5fb3;border-radius:2px;vertical-align:middle;margin-right:3px}
+table.sum td{font-size:7.8pt;padding:2px 3px}
+td.memo{min-width:120px;font-size:7.4pt}.race table td{font-size:8pt}
